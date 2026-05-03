@@ -1,0 +1,10 @@
+flask
+opencv-python
+face-recognition
+deepface
+numpy
+pandas
+openpyxl
+matplotlib
+scikit-learn
+protobuf>=5.26.0

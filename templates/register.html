@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Smart Face Attendance - Registration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+        }
+
+        h1 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: #718096;
+            line-height: 1.5;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #c6f6d5;
+            color: #22543d;
+            margin-bottom: 24px;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #48bb78;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 5px;
+        }
+
+        .input,
+        .file-input {
+            width: 100%;
+            padding: 9px 11px;
+            border-radius: 10px;
+            border: 1px solid #d1d5db;
+            background: #f9fafb;
+            font-size: 0.86rem;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, transform 0.1s ease;
+        }
+
+        .input:focus,
+        .file-input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.35);
+            background: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .hint {
+            font-size: 0.72rem;
+            color: #6b7280;
+            margin-top: 3px;
+        }
+
+        .hint-strong {
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        .file-pill {
+            margin-top: 6px;
+            font-size: 0.72rem;
+            color: #4b5563;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: #e5e7eb;
+        }
+
+        .file-pill span {
+            display: inline-block;
+        }
+
+        .file-pill-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: #4f46e5;
+        }
+
+        .preview-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            min-height: 58px;
+        }
+
+        .preview-thumb {
+            width: 54px;
+            height: 54px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px dashed #d1d5db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f3f4f6;
+            font-size: 0.7rem;
+            color: #9ca3af;
+        }
+
+        .preview-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .primary-btn {
+            flex: 1;
+            border: none;
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: #f9fafb;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 14px 30px rgba(55, 65, 81, 0.45);
+            transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.12s ease;
+        }
+
+        .primary-btn:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.55);
+        }
+
+        .primary-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 10px 22px rgba(15, 23, 42, 0.45);
+        }
+
+        .primary-btn span.icon {
+            font-size: 1rem;
+        }
+
+        .secondary-note {
+            font-size: 0.7rem;
+            color: #6b7280;
+            max-width: 190px;
+        }
+
+        .secondary-note b {
+            color: #111827;
+        }
+
+        .footer {
+            margin-top: 14px;
+            font-size: 0.7rem;
+            color: #6b7280;
+        }
+
+        .footer b {
+            color: #111827;
+        }
+
+        @media (max-width: 560px) {
+            .card {
+                margin: 14px;
+                padding: 22px 18px 18px;
+            }
+
+            h1 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="logo">👤</div>
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    <span>Secure Face Recognition</span>
+                </div>
+                <h1>Student Registration</h1>
+                <p class="subtitle">Register with 6 photos for accurate face recognition. Upload photos or use camera capture.</p>
+            </div>
+
+        <form action="/register" method="post" enctype="multipart/form-data" id="registerForm">
+            <div class="field">
+                <label for="reg_no">USN / Register Number</label>
+                <input class="input" type="text" id="reg_no" name="reg_no" placeholder="e.g. 23BTRCL123" required />
+                <div class="hint">Use the same USN format you see in the attendance sheet.</div>
+            </div>
+
+            <div class="field">
+                <label for="email">College Email</label>
+                <input class="input" type="email" id="email" name="email" placeholder="yourname@college.edu" required />
+                <div class="hint">We will store this in the Excel sheet next to your USN.</div>
+            </div>
+
+            <div class="field">
+                <label for="phone">Phone Number</label>
+                <input class="input" type="tel" id="phone" name="phone" placeholder="+91 9XXXXXXXXX" required />
+                <div class="hint">Use a valid number so faculty can contact you if needed.</div>
+            </div>
+
+            <div class="field">
+                <label for="photos">Upload 6 Face Photos</label>
+                <input
+                    class="file-input"
+                    type="file"
+                    id="photos"
+                    name="photos"
+                    accept="image/*"
+                    multiple
+                />
+                <button type="button" id="addMoreBtn" style="margin-top:8px;padding:8px 16px;background:#667eea;color:white;border:none;border-radius:6px;cursor:pointer;font-size:0.875rem;">+ Add More Photos</button>
+                <div class="file-pill">
+                    <span class="file-pill-dot"></span>
+                    <span><span id="fileCount">0</span>/6 selected</span>
+                </div>
+                <div class="hint">
+                    <span class="hint-strong">Tip:</span> Select multiple photos at once or click "Add More Photos" to add more. Camera will capture any remaining photos.
+                </div>
+
+                <div class="preview-row" id="previewRow">
+                    <!-- Thumbnails will be injected here -->
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="primary-btn">
+                    <span class="icon">🔒</span>
+                    <span>Register &amp; Continue</span>
+                </button>
+                <div class="secondary-note">
+                    <b>Real-time match:</b><br />
+                    When you come later for attendance, the camera will keep your USN label stable while you are detected.
+                </div>
+            </div>
+        </form>
+
+        <p class="footer">
+            <b>Note:</b> All data (USN, email, phone, attendance) is stored in a single Excel file for your class record.
+        </p>
+    </div>
+
+    <script>
+        const photosInput = document.getElementById("photos");
+        const addMoreBtn = document.getElementById("addMoreBtn");
+        const fileCountSpan = document.getElementById("fileCount");
+        const previewRow = document.getElementById("previewRow");
+        let allFiles = [];
+
+        function updatePreview() {
+            previewRow.innerHTML = "";
+
+            if (allFiles.length === 0) {
+                for (let i = 0; i < 6; i++) {
+                    const box = document.createElement("div");
+                    box.className = "preview-thumb";
+                    box.textContent = "No image";
+                    previewRow.appendChild(box);
+                }
+                fileCountSpan.textContent = "0";
+                return;
+            }
+
+            allFiles.slice(0, 6).forEach((file) => {
+                const box = document.createElement("div");
+                box.className = "preview-thumb";
+                const img = document.createElement("img");
+                img.src = URL.createObjectURL(file);
+                img.onload = () => URL.revokeObjectURL(img.src);
+                box.appendChild(img);
+                previewRow.appendChild(box);
+            });
+
+            fileCountSpan.textContent = allFiles.length;
+        }
+
+        function updateInputFiles() {
+            const dt = new DataTransfer();
+            allFiles.forEach((f) => dt.items.add(f));
+            photosInput.files = dt.files;
+        }
+
+        // Initial placeholders
+        updatePreview();
+
+        photosInput.addEventListener("change", (e) => {
+            const newFiles = Array.from(e.target.files || []);
+            
+            // Add new files to existing files
+            allFiles = allFiles.concat(newFiles);
+            
+            // Limit to 6
+            if (allFiles.length > 6) {
+                alert("Maximum 6 photos allowed. Only first 6 will be kept.");
+                allFiles = allFiles.slice(0, 6);
+            }
+            
+            updateInputFiles();
+            updatePreview();
+        });
+
+        addMoreBtn.addEventListener("click", () => {
+            if (allFiles.length >= 6) {
+                alert("Maximum 6 photos already selected.");
+                return;
+            }
+            photosInput.click();
+        });
+    </script>
+        </div>
+    </div>
+</body>
+</html>
