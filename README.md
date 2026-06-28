@@ -136,7 +136,7 @@ The attendance file (`attendance/attendance.xlsx`) contains:
 
 ### Face Recognition Models
 
-1. **VGG-Face** (Primary): Deep learning model with ~89% accuracy
+1. **VGG-Face** (Primary): Deep learning model with ~91.67% accuracy
    - Used in `face_attendance_run.py`
    - Cosine similarity matching with 0.60 threshold
 
